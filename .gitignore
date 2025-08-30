@@ -26,7 +26,6 @@
 !.yarn/versions
 _ide_helper.php
 _ide_helper_models.php
-.env
 .DS_Store
 .idea
 Homestead.json
@@ -38,3 +37,4 @@ npm-debug.log
 yarn-error.log
 monica.db
 sail
+config.bat
