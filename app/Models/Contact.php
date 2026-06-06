@@ -498,4 +498,14 @@ class Contact extends VCardResource
             }
         );
     }
+
+    /**
+     * Get the tags associated with the contact.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Tag, $this>
+     */
+    public function tags(): \Illuminate\Database\Eloquent\Relations\MorphToMany
+    {
+        return $this->morphToMany(Tag::class, 'taggable');
+    }
 }
