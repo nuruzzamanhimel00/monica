@@ -21,6 +21,8 @@ class Tag extends Model
         'vault_id',
         'name',
         'slug',
+        'tag_category',
+        'color',
     ];
 
     /**
@@ -51,5 +53,15 @@ class Tag extends Model
     public function feedItem(): MorphOne
     {
         return $this->morphOne(ContactFeedItem::class, 'feedable');
+    }
+
+    /**
+     * Get the contacts associated with the tag.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphToMany<\App\Models\Contact, $this>
+     */
+    public function contacts(): \Illuminate\Database\Eloquent\Relations\MorphToMany
+    {
+        return $this->morphedByMany(Contact::class, 'taggable');
     }
 }
